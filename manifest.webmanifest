@@ -1,10 +1,10 @@
 {
-  "id": "./Stack.html",
+  "id": "./index.html",
   "name": "Stacks",
   "short_name": "Stacks",
   "description": "Neon-Blockspiel mit zwei Spielmodi und eigenem Stein-Editor.",
   "lang": "de",
-  "start_url": "./Stack.html",
+  "start_url": "./index.html",
   "scope": "./",
   "display": "fullscreen",
   "orientation": "any",
