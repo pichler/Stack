@@ -27,15 +27,30 @@ Fülle auf einem **10 Spalten breiten und 22 Reihen hohen** Spielfeld möglichst
 | Aktion | Tastatur | Touchsteuerung |
 | --- | --- | --- |
 | Seitlich bewegen | ← / → | Seitlich wischen oder Pfeiltaste halten |
-| 90° im Uhrzeigersinn drehen | ↑ oder B | Spielfeld antippen oder ↻ |
+| 90° im Uhrzeigersinn drehen | ↑ | Spielfeld antippen oder ↻ |
 | Schneller fallen | ↓ | Nach unten wischen oder ↓ halten |
-| Sofort ablegen | Leertaste oder A | „Drop“ |
+| Sofort ablegen | Leertaste | „Drop“ |
 | Stein zurücklegen oder tauschen | C | „Reserve“ |
 | Pausieren und fortsetzen | P | Ⅱ oder ▶ |
 
 Links liegt **Drop** über den drei Pfeilen. Halte einen Pfeil gedrückt, um die Bewegung zu wiederholen. Rechts liegt **Reserve** über der großen runden Drehtaste.
 
 Die Touchsteuerung übersetzt Wischbewegungen anhand der angezeigten Blockgröße in einzelne Schritte. Eine schnelle Wischbewegung nach unten löst keinen Sofortabwurf aus.
+
+### Gamepad
+
+Drücke bei geöffneter Spielseite eine Taste am verbundenen Controller. Das grüne Symbol neben dem Logo zeigt an, dass der Browser ein Gamepad mit Standardbelegung erkannt hat. Wähle den Modus mit dem Steuerkreuz oder dem linken Stick und bestätige mit A oder Start.
+
+| Taste (Xbox-Belegung) | Aktion |
+| --- | --- |
+| Steuerkreuz oder linker Stick | Links und rechts bewegen, unten beschleunigen, oben nur zur Modusauswahl |
+| A (unten) | Drop |
+| B (rechts) | Im Uhrzeigersinn drehen |
+| X (links) | Reserve |
+| Y (oben) | Gegen den Uhrzeigersinn drehen |
+| Start | Pause oder Weiter |
+
+Die Stick-Totzone beträgt 50 % pro Achse. Seitliche Bewegung und Abwärtsbewegung wiederholen sich nach 235 ms alle 75 ms. Die übrigen Aktionen werden einmal pro Druck ausgelöst. Beim Trennen des aktiven Controllers pausiert das Spiel. Im Editor sind Gamepad-Eingaben deaktiviert. Tastatur und Touch bleiben verfügbar.
 
 ## Steinauswahl und Reserve
 
@@ -90,7 +105,7 @@ Das Feld `grid[y][x]` beginnt links oben bei (0, 0) und endet rechts unten bei (
 
 - `spawn()` setzt den Stein in Reihe 0. Die linke Spalte ist die abgerundete Hälfte der Differenz zwischen Feldbreite und Steinbreite.
 - `fits()` akzeptiert eine Position nur, wenn jede Zielzelle existiert und leer ist. `move()` übernimmt ausschließlich gültige Positionen.
-- Bei einer Drehung bildet `action()` jedes Paar auf `[-y, x]` ab und normalisiert die Form. Ragt sie unten hinaus, verschiebt das Spiel sie gerade weit genug nach oben. Danach prüft es horizontale Versätze in der Reihenfolge `0, −1, +1, −2, +2, −3, +3, −4, +4`. Der erste gültige Versuch gewinnt. Scheitern alle, bleibt der Stein unverändert.
+- Bei einer Drehung bildet `action()` jedes Paar im Uhrzeigersinn auf `[-y, x]` und gegen den Uhrzeigersinn auf `[y, -x]` ab und normalisiert die Form. Ragt sie unten hinaus, verschiebt das Spiel sie gerade weit genug nach oben. Danach prüft es horizontale Versätze in der Reihenfolge `0, −1, +1, −2, +2, −3, +3, −4, +4`. Der erste gültige Versuch gewinnt. Scheitern alle, bleibt der Stein unverändert.
 - `lock()` überträgt den Stein ins Raster, entfernt volle Reihen, berechnet Punkte und Kombo, gibt die Reserve wieder frei und ruft `spawn()` auf.
 
 ### Spielzustände und Speicherung
