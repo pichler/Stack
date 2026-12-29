@@ -1,6 +1,8 @@
-# Gridshift – Spiellogik
+# Stack – Spiellogik
 
-Diese Regeln gelten für [Gridshift](Gridshift.html) und [Gridshift Mobile](Gridshift-Mobile.html). Beide HTML-Dateien enthalten ihre eigene Kopie der Spiellogik. Änderungen an den Regeln müssen daher in beiden Dateien erfolgen.
+Der Schriftzug im Spiel lautet **STΛCK**.
+
+Diese Regeln gelten für [Stack](Stack.html) und [Stack Mobile](Stack-Mobile.html). Beide HTML-Dateien enthalten ihre eigene Kopie der Spiellogik. Änderungen an den Regeln müssen daher in beiden Dateien erfolgen.
 
 ## Ziel und Spielablauf
 

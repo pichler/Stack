@@ -2,14 +2,14 @@
 <html lang="de">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Gridshift Mobile</title>
+<title>Stack Mobile</title>
 <style>
 *{box-sizing:border-box}
 body{margin:0;color:#f6f5ff;background:#08091d;font:15px system-ui;min-height:100svh}
 #sky{position:fixed;inset:0;width:100%;height:100%;z-index:-1}
 header,section,nav,.row{display:flex;align-items:center;gap:12px}
 header{margin:auto;max-width:1120px;padding:20px 4%;height:84px}
-h1{font:italic 1000 27px Arial;letter-spacing:-1px;margin:0 auto 0 0}
+h1{font:italic 1000 27px Arial;letter-spacing:.035em;margin:0 auto 0 0}
 i{color:#55ecff}
 svg{width:32px}
 button,dialog,article{background:#121430ee;border:1px solid #393962;color:inherit;border-radius:14px}
@@ -105,7 +105,7 @@ footer{display:block;text-align:center;color:#e3ddff;font-size:13px;margin:12px 
 }
 </style>
 <canvas id="sky"></canvas>
-<header><svg viewBox="0 0 32 32"><path fill="#52ecff" d="M1 1h14v14H1zM1 17h14v14H1zM17 17h14v14H17z"/><path fill="#bb83ff" d="M19 0h12v12H19z"/></svg><h1>GRID<i>SHIFT</i></h1>
+<header><svg viewBox="0 0 32 32"><path fill="#52ecff" d="M1 1h14v14H1zM1 17h14v14H1zM17 17h14v14H17z"/><path fill="#bb83ff" d="M19 0h12v12H19z"/></svg><h1 aria-label="Stack">ST<i>ΛCK</i></h1>
 <button id="edit">✎ Editor</button><button id="pause" aria-label="Pause">Ⅱ</button></header>
 <main>
 <aside><article id="stats"><label>Punkte</label><strong id="score"></strong>
