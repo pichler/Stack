@@ -2,7 +2,7 @@
 
 Der Schriftzug im Spiel lautet **STΛCK**.
 
-Diese Regeln gelten für [Stack](Stack.html) und [Stack Mobile](Stack-Mobile.html). Beide HTML-Dateien enthalten ihre eigene Kopie der Spiellogik. Änderungen an den Regeln müssen daher in beiden Dateien erfolgen.
+[Stack.html](Stack.html) enthält das gesamte Spiel für Desktop, Tablet und Smartphone und funktioniert offline. Das Layout passt sich an Fenstergröße und Touch-Unterstützung an. Ein Wechsel zwischen Hoch- und Querformat erhält den Spielstand. Die bisherige Datei [Stack-Mobile.html](Stack-Mobile.html) leitet auf Stack.html weiter.
 
 ## Ziel und Spielablauf
 
@@ -15,7 +15,7 @@ Fülle auf einem **10 Spalten breiten und 22 Reihen hohen** Spielfeld möglichst
 
 ## Steuerung
 
-| Aktion | Tastatur | Handyversion |
+| Aktion | Tastatur | Touchsteuerung |
 | --- | --- | --- |
 | Seitlich bewegen | ← / → | Seitlich wischen oder Pfeiltaste halten |
 | 90° im Uhrzeigersinn drehen | ↑ | Spielfeld antippen oder ↻ |
@@ -24,7 +24,7 @@ Fülle auf einem **10 Spalten breiten und 22 Reihen hohen** Spielfeld möglichst
 | Stein zurücklegen oder tauschen | C | „Reserve“ |
 | Pausieren und fortsetzen | P | Ⅱ oder ▶ |
 
-Die Handyversion übersetzt Wischbewegungen anhand der angezeigten Blockgröße in einzelne Schritte. Eine schnelle Wischbewegung nach unten löst keinen Sofortabwurf aus.
+Die Touchsteuerung übersetzt Wischbewegungen anhand der angezeigten Blockgröße in einzelne Schritte. Eine schnelle Wischbewegung nach unten löst keinen Sofortabwurf aus.
 
 ## Steinauswahl und Reserve
 
