@@ -1,22 +1,31 @@
 <!doctype html>
 <html lang="de">
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Stack</title>
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Stacks</title>
+<meta name="theme-color" content="#08091d">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Stacks">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<link rel="apple-touch-icon" href="./apple-touch-icon.png">
+<link rel="icon" type="image/png" sizes="32x32" href="./favicon.png">
+<link rel="manifest" href="./manifest.webmanifest">
 <style>
 *{box-sizing:border-box}
 body{margin:0;color:#f6f5ff;background:#08091d;font:15px system-ui;min-height:100svh}
 #sky{position:fixed;inset:0;width:100%;height:100%;z-index:-1}
 header,section,nav,.row{display:flex;align-items:center;gap:12px}
 header{margin:auto;max-width:1120px;padding:20px 4%;height:84px}
-h1{font:italic 1000 27px Arial;letter-spacing:.035em;margin:0 auto 0 0}
+h1{margin:0 auto 0 0;width:214px;min-width:0}
+h1 svg{display:block;width:100%;height:auto}
 i{color:#55ecff}
 svg{width:32px}
 button,dialog,article{background:#121430ee;border:1px solid #393962;color:inherit;border-radius:14px}
 button{font:600 14px system-ui;cursor:pointer;padding:11px 15px;touch-action:manipulation;border-radius:10px}
 button:hover{border-color:#6bf5ff;background-color:#282953}
 button:disabled{opacity:.45}
-main{--w:min(42vw,calc((100svh - 110px)*10/22),368px);display:grid;grid-template-columns:196px var(--w) 196px;justify-content:center;gap:24px;align-items:start}
+main{--w:min(42vw,calc((var(--screen) - 110px)*10/22),368px);display:grid;grid-template-columns:196px var(--w) 196px;justify-content:center;gap:24px;align-items:start}
 aside{display:grid;gap:16px}
 article{padding:18px;box-shadow:0 10px 32px #0003}
 label{display:block;color:#b5b6d9;font:bold 11px system-ui;letter-spacing:1.7px;text-transform:uppercase}
@@ -49,7 +58,7 @@ footer{display:none}
 
 /* Kompakte Ansicht für kleine Fenster und Touchgeräte */
 @media (max-width:820px), (any-pointer:coarse), (max-height:600px){
-h1{font-size:19px}svg{width:22px}
+h1{width:152px}svg{width:22px}
 header{gap:6px;padding:6px 2%}
 button{padding:9px;font-size:12px}
 #arena{grid-area:1/1/4/2}
@@ -60,24 +69,46 @@ hr{margin:7px 0}
 #stats .row{flex-wrap:wrap;gap:3px}
 #keys{display:none}
 nav{grid-column:1/-1}
-nav button{padding:10px 2px}
 .primary{padding:12px;font-size:14px}
 #hold,#next{margin:4px auto 0}
 body{overscroll-behavior:none}
 header{height:56px;max-width:510px}
 header button{min-height:44px;min-width:44px}
-main{--height:calc(100svh - 194px);--w:min(65vw,var(--height)*10/22);grid-template-columns:var(--w) min(30vw,146px);grid-template-rows:auto auto 1fr auto;gap:8px;align-items:start}
+main{--key:clamp(44px,6.6svh,62px);--height:calc(var(--screen) - 140px - 2*var(--key));--w:min(65vw,var(--height)*10/22);grid-template-columns:var(--w) min(30vw,146px);grid-template-rows:auto auto 1fr auto;gap:8px;align-items:start}
 article{padding:7px;min-width:0}
 #next{max-width:min(110px,calc((var(--height) - 235px)*.63))}
 #hold{max-width:88px}
 #stats .row{font-size:12px}
 #stats .row:last-child{flex-wrap:nowrap}
 #best{overflow-wrap:anywhere}
-nav{display:grid;grid-template-columns:repeat(4,1fr);gap:7px;min-width:min(95vw,380px);justify-self:center}
-nav button{height:56px;font-size:26px;background:#1a1e45;box-shadow:inset 0 -3px #0003}
-nav button:nth-child(n+5){grid-column:span 2;font-size:15px}
-nav button:last-child{background:#5debdc;color:#101533}
-nav button:active{background:#6650af;color:white}
+/* Zwei Daumengruppen mit mittig versetztem Abwärtspfeil */
+nav{
+ --pad:min(44vw,190px);
+  display:grid;align-items:stretch;justify-self:center;width:min(94vw,480px);
+ grid-template-columns:repeat(4,calc((var(--pad) - 18px)/4)) 1fr min(39vw,154px);
+ grid-template-rows:44px repeat(2,var(--key));gap:6px;
+ pointer-events:none
+}
+nav button{
+ pointer-events:auto;touch-action:none;display:flex;align-items:center;justify-content:center;
+ gap:7px;padding:0;border-radius:16px;border:1px solid #747bc2;
+ background:linear-gradient(#373f79,#1c224c);color:#eff5ff;
+ box-shadow:inset 0 2px #ffffff22,inset 0 -4px #07092166,0 3px 8px #03031b66;
+ -webkit-tap-highlight-color:transparent
+}
+nav svg{width:26px;height:26px;stroke:currentColor;fill:none;stroke-width:2.5;stroke-linecap:round;stroke-linejoin:round}
+#left{grid-area:2/1/3/3}
+#right{grid-area:2/3/3/5}
+#down{grid-area:3/2/4/4}
+#drop,#reserve{font-size:14px;letter-spacing:.4px;border-radius:13px}
+#drop svg,#reserve svg{width:20px;height:20px}
+#drop{grid-area:1/1/2/5;color:#ffd2ec;border-color:#c569ac;background:linear-gradient(#613462,#382047)}
+#reserve{grid-area:1/6;color:#e4daff;border-color:#9477e5;background:linear-gradient(#49387d,#29234f)}
+#rotate{grid-area:2/6/4/7;justify-self:center;aspect-ratio:1;height:100%;border-radius:50%;
+ color:#092b46;border-color:#aeffff;background:radial-gradient(circle at 36% 20%,#b1fff2,#50ecdf 42%,#32b8ef);
+ box-shadow:inset 0 2px #ffffff99,inset 0 -6px #00589255,0 0 20px #37eaff40}
+#rotate svg{width:49%;height:49%;stroke-width:2.2}
+nav button:active{transform:translateY(2px) scale(.96);filter:brightness(1.3)}
 #panel{top:39%}
 #start{max-width:96%}
 dialog{padding:14px;max-height:94svh}
@@ -92,42 +123,72 @@ article{padding:5px}
 #stats .row:last-child{flex-wrap:wrap}
 }
 @media(orientation:landscape) and (max-height:600px){
-main{--height:calc(100svh - 68px);grid-template-columns:120px var(--w) min(38vw,290px);grid-template-rows:auto 1fr}
-#arena{grid-area:1/2/3/3}
-#stats{grid-area:1/1}
-aside:first-child article:last-child{grid-area:2/1}
-aside:nth-of-type(2) article:first-child{grid-area:1/3}
-#next{max-width:min(72px,calc((var(--height) - 162px)*.6))}
-nav{grid-area:2/3;min-width:100%;align-self:end}
-nav button{height:49px}
+ main{--height:calc(var(--screen) - 68px);--key:clamp(44px,12svh,58px);
+  grid-template-columns:1fr var(--w) 1fr;grid-template-rows:var(--height);
+  width:min(96%,920px);margin:auto}
+ #arena{grid-area:1/2}
+ #stats{grid-area:1/1;max-width:210px;width:100%;justify-self:center}
+ #stats hr{margin:3px 0}
+ aside:first-child article:last-child,aside:nth-of-type(2) article:first-child{
+  grid-area:1/3;width:49%;height:min(32svh,160px);text-align:center}
+ aside:nth-of-type(2) article:first-child{justify-self:end}
+ #next{max-width:calc((min(32svh,160px) - 31px)*.66)}
+ #hold{margin-top:calc(12svh - 18px)}
+ nav{grid-area:1/1/2/4;align-self:end;width:100%;--pad:min(30vw,190px);grid-template-columns:repeat(4,calc((var(--pad) - 18px)/4)) 1fr var(--pad)}
 }
-
-@media(orientation:portrait) and (min-height:calc(143vw + 252px)){
+@media(orientation:portrait) and (min-height:calc(143vw + 326px)){
 footer{display:block;text-align:center;color:#e3ddff;font-size:13px;margin:12px auto;line-height:1.55}
 }
 }
+#panel{top:50%;transform:translateY(-50%)}
+#panel button{width:min(92%,208px);padding:12px 3px;min-height:44px}
+#challenge{margin-top:8px;background:linear-gradient(120deg,#c59cff,#ffa7d9);box-shadow:0 0 20px #b052ff44}
+#panel button:hover{filter:brightness(1.12)}
+#panel button:active{transform:scale(.97)}
+#message:empty{display:none}
+#restart,#restartChallenge{margin-top:8px}
+body{
+ --screen:calc(100svh - env(safe-area-inset-top,0px) - env(safe-area-inset-bottom,0px));
+ padding:env(safe-area-inset-top,0px) env(safe-area-inset-right,0px) env(safe-area-inset-bottom,0px) env(safe-area-inset-left,0px)
+}
+dialog{max-height:calc(var(--screen) - 16px);max-width:calc(100% - 16px - env(safe-area-inset-left,0px) - env(safe-area-inset-right,0px))}
+#fullscreen{padding:9px;min-width:44px}
+#fullscreen svg{width:20px;vertical-align:middle;stroke:currentColor;fill:none;stroke-width:2}
+@media(display-mode:fullscreen){#fullscreen:not([aria-pressed="true"]){display:none}}
 </style>
 <canvas id="sky"></canvas>
-<header><svg viewBox="0 0 32 32"><path fill="#52ecff" d="M1 1h14v14H1zM1 17h14v14H1zM17 17h14v14H17z"/><path fill="#bb83ff" d="M19 0h12v12H19z"/></svg><h1 aria-label="Stack">ST<i>ΛCK</i></h1>
-<button id="edit">✎ Editor</button><button id="pause" aria-label="Pause">Ⅱ</button></header>
+<header><h1><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 417 72" role="img" aria-label="STΛCKS">
+<defs>
+<linearGradient id="ice" x2="0" y2="1"><stop stop-color="#abfff3"/><stop offset=".55" stop-color="#43f5e1"/><stop offset="1" stop-color="#1dbfff"/></linearGradient>
+<linearGradient id="berry" x2=".3" y2="1"><stop stop-color="#ffa5ee"/><stop offset="1" stop-color="#a268ff"/></linearGradient>
+</defs>
+<g transform="translate(14 4) skewX(-10)" fill="#f5f6ff">
+<path d="M60 0H12L1 11V31L10 40H42V49H0V64H49L60 53V34L50 24H19V15H60Z"/>
+<path d="M66 0H129V16H107V64H88V16H66Z"/>
+<g transform="translate(122)"><path fill="url(#ice)" d="M0 64 25 0H43L68 64H49L34 21 19 64Z"/><rect x="27" y="50" width="14" height="14" rx="2.5" fill="url(#berry)"/></g>
+<path d="M254 0H207L194 13V51L207 64H254V48H217L213 44V20L217 16H254Z"/>
+<path d="M262 0H281V26L305 0H328L297 32L329 64H304L281 39V64H262Z"/>
+<path transform="translate(335)" d="M60 0H12L1 11V31L10 40H42V49H0V64H49L60 53V34L50 24H19V15H60Z"/>
+</g></svg></h1>
+<button id="edit">✎ Editor</button><button id="fullscreen" hidden aria-label="Vollbild"><svg viewBox="0 0 24 24" aria-hidden="true"><path/></svg></button><button id="pause" aria-label="Pause">Ⅱ</button></header>
 <main>
 <aside><article id="stats"><label>Punkte</label><strong id="score"></strong>
 <div class="row"><label>Rekord</label><span id="best"></span></div><hr>
 <div class="row"><div><label>Level</label><b id="level"></b></div><div><label>Reihen</label><b id="lines"></b></div></div>
 </article><article><label>Reserve</label><canvas id="hold" width="300" height="164"></canvas></article></aside>
 <div id="arena"><canvas width="600" height="1320" id="board"></canvas>
-<div id="panel"><div id="message"></div><button class="primary" id="start"></button></div></div>
+<div id="panel"><div id="message"></div><button class="primary" id="start"></button><br><button class="primary" id="challenge">▶ 10 Reihen</button></div></div>
 <aside><article><label>Als Nächstes</label><canvas id="next" width="300" height="450"></canvas></article>
 <article id="keys"><label>Steuerung</label>
-<small>Bewegen <kbd>← →</kbd></small><small>Drehen <kbd>↑</kbd></small><small>Schneller <kbd>↓</kbd></small><small>Ablegen <kbd>Leertaste</kbd></small><small>Reserve <kbd>C</kbd></small><small>Pause <kbd>P</kbd></small></article></aside>
-<nav></nav></main><footer>Zum Drehen aufs Spielfeld tippen.<br>Zum Bewegen seitlich oder nach unten wischen.</footer>
+<small>Bewegen <kbd>← →</kbd></small><small>Drehen <kbd>↑ / B</kbd></small><small>Schneller <kbd>↓</kbd></small><small>Drop <kbd>Leertaste / A</kbd></small><small>Reserve <kbd>C</kbd></small><small>Pause <kbd>P</kbd></small></article></aside>
+<nav aria-label="Spielsteuerung"></nav></main><footer>Zum Drehen aufs Spielfeld tippen.<br>Zum Bewegen seitlich oder nach unten wischen.</footer>
 <dialog id="editor"><div class="row"><h2>Stein-Editor</h2><button id="close">Fertig</button></div>
 <p>Zeichne einen Stein aus 3 bis 5 Feldern. Sie müssen über ihre Seiten verbunden sein.</p>
 <div id="tiles"></div><div id="colors"></div>
 <div class="row"><button id="clear">Neu</button><button id="remove">Löschen</button><button class="primary" id="save">Hinzufügen</button></div>
 <p id="notice" role="status"></p><hr><label>Steine für die nächste Partie</label>
 <p>Zum Bearbeiten antippen. Mit dem Häkchen aktivierst du einen Stein.</p><div id="library"></div>
-<button id="restart">Neue Partie mit Auswahl</button></dialog>
+<hr><label>Neue Partie mit Auswahl</label><button id="restart">▶ Klassisch</button> <button id="restartChallenge">▶ 10 Reihen</button></dialog>
 <script>
 const $=id=>document.getElementById(id)
 function landscape(){
@@ -159,7 +220,7 @@ const normalize=a=>a.map(([x,y])=>[x-Math.min(...a.map(p=>p[0])),y-Math.min(...a
 const span=(a,i)=>1+Math.max(...a.map(p=>p[i]))
 const decode=s=>[...s].map(n=>[n%5,Math.floor(n/5)])
 let library=['015','01267','0126','012','0512','0156','12567'].map((s,color)=>({cells:decode(s),color,on:true}))
-let best=0
+let best=0,recordKey='gridshiftBest'
 try{library=JSON.parse(localStorage.gridshiftPieces||'null')||library;best=Number(localStorage.gridshiftBest)||0}catch{}
 const columns=10
 const empty=()=>Array(columns).fill(null)
@@ -233,12 +294,13 @@ function celebrateRecord(){
  fireworkFrame=requestAnimationFrame(frame)
 }
 function draw(){
- if(score>best){
-  const previous=best
-  best=score
-  try{localStorage.gridshiftBest=best}catch{}
-  if(!celebrated&&previous>0)celebrateRecord()
+ if(!celebrated && best>0 && score>best){
   celebrated=true
+  celebrateRecord()
+ }
+ if(state==='over' && score>best){
+  best=score
+  try{localStorage[recordKey]=best}catch{}
  }
  const g=$('board').getContext('2d')
  g.clearRect(0,0,600,1320)
@@ -252,7 +314,8 @@ function draw(){
  $('best').textContent=best;$('level').textContent=level();$('lines').textContent=lines
  $('panel').hidden=state==='play'
  $('message').textContent=({paused:'Pause',over:'Spiel vorbei'})[state]||''
- $('start').textContent=({ready:'▶  Spiel starten',paused:'▶  Weiter',over:'↻  Neue Partie'})[state]||''
+ $('start').textContent=state==='paused'?'▶ Weiter':'▶ Klassisch'
+ $('challenge').hidden=state==='paused'
  $('pause').disabled=['ready','over'].includes(state)
  $('pause').textContent=state==='paused'?'▶':'Ⅱ'
 }
@@ -269,11 +332,35 @@ function spawn(p){
  if(!fits(active)){active=null;state='over'}
  schedule()
 }
-function begin(){grid=Array.from({length:22},empty);active.y=0;state="play";schedule();draw()}
-function reset(demo=false){
+// Jeder Modus führt einen eigenen Rekord, auch ohne Browser-Speicher.
+const records={gridshiftBest:best,stackBestTenRows:0}
+function startingGrid(tenRows){
+ records[recordKey]=best
+ recordKey=tenRows?'stackBestTenRows':'gridshiftBest'
+ best=records[recordKey]
+ try{best=Math.max(best,Number(localStorage[recordKey])||0)}catch{}
+ const field=Array.from({length:22},empty)
+ if(tenRows){
+  for(const row of field.slice(-10)){
+   const available=row.map((_,x)=>x)
+   const holes=4+Math.floor(Math.random()*3)
+   while(available.length>holes){
+    const index=Math.floor(Math.random()*available.length)
+    const [x]=available.splice(index,1)
+    row[x]=Math.floor(Math.random()*palette.length)
+   }
+  }
+ }
+ return field
+}
+function begin(tenRows=false){
+ grid=startingGrid(tenRows)
+ active.y=0;state='play';schedule();draw()
+}
+function reset(demo=false,tenRows=false){
  stopFireworks();celebrated=false
  clearTimeout(timer);state=demo?'ready':'play'
- grid=Array.from({length:22},empty)
+ grid=startingGrid(tenRows)
  pool=library.filter(p=>p.on);bag=[];queue=[take(),take(),take()]
  held=null;used=false;score=lines=combo=0;spawn()
  if(demo){
@@ -323,12 +410,29 @@ function action(k){
  draw()
 }
 $('pause').onclick=()=>action('p')
-$('start').onclick=()=>state==='paused'?action('p'):state==='ready'?begin():reset()
+function startMode(tenRows){
+ if(state==='ready')begin(tenRows)
+ else reset(false,tenRows)
+}
+$('start').onclick=()=>state==='paused'?action('p'):startMode(false)
+$('challenge').onclick=()=>startMode(true)
 // Bildschirmtasten und Gesten verwenden dieselben Aktionen wie die Tastatur.
 const keys=['ArrowLeft','ArrowRight','ArrowUp','ArrowDown','c',' ']
+const controls=[
+ ['left','Links','M20 12H4 M11 5l-7 7 7 7'],
+ ['right','Rechts','M4 12h16 M13 5l7 7-7 7'],
+ ['rotate','Drehen','M20 10a8 8 0 1 0-1 6 M20 4v6h-6'],
+ ['down','Schneller','M12 4v16 M5 13l7 7 7-7'],
+ ['reserve','Reserve','M3 8h18l-4-4 M21 16H3l4 4'],
+ ['drop','Drop','M12 3v12 M6 10l6 6 6-6 M4 21h16']
+]
 keys.forEach((k,i)=>{
- const b=document.createElement('button');b.textContent=['←','→','↻','↓','⇄ Reserve','⤓ Ablegen'][i]
- b.setAttribute('aria-label',['Links','Rechts','Drehen','Schneller','Reserve','Ablegen'][i])
+ const [id,label,path]=controls[i]
+ const b=document.createElement('button')
+ b.id=id
+ b.innerHTML='<svg aria-hidden="true" viewBox="0 0 24 24"><path d="'+path+'"/></svg>'
+ if(id==='reserve'||id==='drop')b.append(label)
+ b.setAttribute('aria-label',label)
  document.querySelector('nav').append(b)
  if([0,1,3].includes(i)){
   let repeat
@@ -384,7 +488,9 @@ surface.onpointerup=e=>{
 surface.onpointercancel=()=>gesture=null
 document.addEventListener('keydown',e=>{
  if($('editor').open)return
- const k=e.key.length===1?e.key.toLowerCase():e.key
+ if(e.metaKey||e.ctrlKey||e.altKey)return
+ const key=e.key.length===1?e.key.toLowerCase():e.key
+ const k=key==='a'?' ':key==='b'?'ArrowUp':key
  if(k===' '&&state!=='play')return
  if(keys.includes(k)||k==='p'){
  e.preventDefault();if(!e.repeat||['ArrowDown','ArrowLeft','ArrowRight'].includes(k))action(k)
@@ -466,5 +572,36 @@ $('edit').onclick=()=>{
 }
 $('close').onclick=()=>$('editor').close()
 $('restart').onclick=()=>{$('editor').close();reset()}
+$('restartChallenge').onclick=()=>{$('editor').close();reset(false,true)}
 reset(true)
+
+const fullButton=$('fullscreen')
+const root=document.documentElement
+function syncFullscreen(){
+ const full=!!(document.fullscreenElement||document.webkitFullscreenElement)
+ fullButton.hidden=!(document.fullscreenEnabled||document.webkitFullscreenEnabled)
+ fullButton.title=full?'Vollbild verlassen':'Vollbild'
+ fullButton.setAttribute('aria-label',fullButton.title)
+ fullButton.setAttribute('aria-pressed',String(full))
+ fullButton.querySelector('path').setAttribute('d',full?
+  'M9 3v6H3 M15 3v6h6 M9 21v-6H3 M15 21v-6h6':
+  'M9 3H3v6 M15 3h6v6 M9 21H3v-6 M15 21h6v-6')
+}
+fullButton.onclick=async()=>{
+ try{
+  if(document.fullscreenElement||document.webkitFullscreenElement){
+   await (document.exitFullscreen||document.webkitExitFullscreen).call(document)
+  }else{
+   await (root.requestFullscreen||root.webkitRequestFullscreen).call(root)
+  }
+ }catch(error){console.warn('Vollbild nicht verfügbar',error)}
+ fullButton.blur()
+}
+document.addEventListener('fullscreenchange',syncFullscreen)
+document.addEventListener('webkitfullscreenchange',syncFullscreen)
+syncFullscreen()
+
+if(location.protocol!=='file:' && 'serviceWorker' in navigator){
+ navigator.serviceWorker.register('./sw.js').catch(error=>console.warn('Offline-Speicherung fehlgeschlagen',error))
+}
 </script></html>

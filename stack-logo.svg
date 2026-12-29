@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 417 72" role="img" aria-label="STΛCKS">
+<defs>
+<linearGradient id="ice" x2="0" y2="1"><stop stop-color="#abfff3"/><stop offset=".55" stop-color="#43f5e1"/><stop offset="1" stop-color="#1dbfff"/></linearGradient>
+<linearGradient id="berry" x2=".3" y2="1"><stop stop-color="#ffa5ee"/><stop offset="1" stop-color="#a268ff"/></linearGradient>
+</defs>
+<g transform="translate(14 4) skewX(-10)" fill="#f5f6ff">
+<path d="M60 0H12L1 11V31L10 40H42V49H0V64H49L60 53V34L50 24H19V15H60Z"/>
+<path d="M66 0H129V16H107V64H88V16H66Z"/>
+<g transform="translate(122)"><path fill="url(#ice)" d="M0 64 25 0H43L68 64H49L34 21 19 64Z"/><rect x="27" y="50" width="14" height="14" rx="2.5" fill="url(#berry)"/></g>
+<path d="M254 0H207L194 13V51L207 64H254V48H217L213 44V20L217 16H254Z"/>
+<path d="M262 0H281V26L305 0H328L297 32L329 64H304L281 39V64H262Z"/>
+<path transform="translate(335)" d="M60 0H12L1 11V31L10 40H42V49H0V64H49L60 53V34L50 24H19V15H60Z"/>
+</g></svg>
