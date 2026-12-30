@@ -139,6 +139,8 @@ article{padding:5px}
 @media(orientation:portrait) and (min-height:calc(143vw + 326px)){
 footer{display:block;text-align:center;color:#e3ddff;font-size:13px;margin:12px auto;line-height:1.55}
 }
+body:has(#gamepad:not([hidden])) main{--height:calc(var(--screen) - 68px)}
+body:has(#gamepad:not([hidden])) :is(nav,footer){display:none}
 }
 #panel{top:50%;transform:translateY(-50%)}
 #panel button{width:min(92%,208px);padding:12px 3px;min-height:44px}
