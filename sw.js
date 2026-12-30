@@ -1,6 +1,6 @@
 // Bei Änderungen am Offline-Paket die Version erhöhen.
 const prefix = 'stack-' + self.registration.scope + '-'
-const version = prefix + 'v9'
+const version = prefix + 'v11'
 const files = ['index.html', 'manifest.webmanifest', 'icon-192.png', 'icon-512.png', 'apple-touch-icon.png', 'maskable-512.png', 'favicon.png']
 const urls = new Set(files.map(file => new URL(file, self.registration.scope).href))
 

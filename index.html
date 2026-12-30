@@ -174,7 +174,7 @@ dialog{max-height:calc(var(--screen) - 16px);max-width:calc(100% - 16px - env(sa
 <path d="M262 0H281V26L305 0H328L297 32L329 64H304L281 39V64H262Z"/>
 <path transform="translate(335)" d="M60 0H12L1 11V31L10 40H42V49H0V64H49L60 53V34L50 24H19V15H60Z"/>
 </g></svg></h1>
-<span id="gamepad" hidden role="img" aria-label="Gamepad verbunden" title="Gamepad verbunden · A Drop · B Drehen · X Reserve · Y Zurückdrehen · Start Pause"><svg viewBox="0 0 32 24"><path d="M10 4H22Q27 4 28 10L30 19Q29 24 24 20L20 16H12L8 20Q3 24 2 19L4 10Q5 4 10 4Z M7 10h6 M10 7v6 M21 12h.5 M24 9h.5"/></svg></span>
+<span id="gamepad" hidden role="img" aria-label="Gamepad verbunden" title="Gamepad verbunden · ✕ Drop · ○ Drehen · □ Reserve · △ / Options Pause oder Fortsetzen · L1 ganz links · R1 ganz rechts · R2 Zurückdrehen"><svg viewBox="0 0 32 24"><path d="M10 4H22Q27 4 28 10L30 19Q29 24 24 20L20 16H12L8 20Q3 24 2 19L4 10Q5 4 10 4Z M7 10h6 M10 7v6 M21 12h.5 M24 9h.5"/></svg></span>
 <button id="edit">✎ Editor</button><button id="fullscreen" hidden aria-label="Vollbild"><svg viewBox="0 0 24 24" aria-hidden="true"><path/></svg></button><button id="pause" aria-label="Pause">Ⅱ</button></header>
 <main>
 <aside><article id="stats"><label>Punkte</label><strong id="score"></strong>
@@ -185,7 +185,7 @@ dialog{max-height:calc(var(--screen) - 16px);max-width:calc(100% - 16px - env(sa
 <div id="panel"><div id="message"></div><button class="primary" id="start"></button><br><button class="primary" id="challenge">▶ 10 Reihen</button></div></div>
 <aside><article><label>Als Nächstes</label><canvas id="next" width="300" height="450"></canvas></article>
 <article id="keys"><label>Steuerung</label>
-<small>Bewegen <kbd>← →</kbd></small><small>Drehen <kbd>↑</kbd></small><small>Schneller <kbd>↓</kbd></small><small>Drop <kbd>Leertaste</kbd></small><small>Reserve <kbd>C</kbd></small><small>Pause <kbd>P</kbd></small></article></aside>
+<small>Ganz links/rechts <kbd>Y X</kbd></small><small>Bewegen <kbd>← →</kbd></small><small>Drehen <kbd>↑</kbd></small><small>Schneller <kbd>↓</kbd></small><small>Drop <kbd>Leertaste</kbd></small><small>Reserve <kbd>C</kbd></small><small>Pause <kbd>P</kbd></small></article></aside>
 <nav aria-label="Spielsteuerung"></nav></main><footer>Zum Drehen aufs Spielfeld tippen.<br>Zum Bewegen seitlich oder nach unten wischen.</footer>
 <dialog id="editor"><div class="row"><h2>Stein-Editor</h2><button id="close">Fertig</button></div>
 <p>Zeichne einen Stein aus 3 bis 5 Feldern. Sie müssen über ihre Seiten verbunden sein.</p>
@@ -403,6 +403,10 @@ function action(k){
  state=state==='play'?'paused':'play';schedule()
  }else if(state!=='play')return
  else if(k==='ArrowLeft'||k==='ArrowRight')move(k==='ArrowLeft'?-1:1,0)
+ else if(k==='y'||k==='x'){
+  const dx=k==='y'?-1:1
+  while(move(dx,0)){}
+ }
  else if(k==='ArrowUp'||k==='ccw'){
  const cells=normalize(active.cells.map(([x,y])=>k==='ccw'?[y,-x]:[-y,x]))
  for(const dx of [0,-1,1,-2,2,-3,3,-4,4]){
@@ -496,7 +500,7 @@ document.addEventListener('keydown',e=>{
  if(e.metaKey||e.ctrlKey||e.altKey)return
  const k=e.key.length===1?e.key.toLowerCase():e.key
  if(k===' '&&state!=='play')return
- if(keys.includes(k)||k==='p'){
+ if(keys.includes(k)||['p','y','x'].includes(k)){
  e.preventDefault();if(!e.repeat||['ArrowDown','ArrowLeft','ArrowRight'].includes(k))action(k)
  }
 })
@@ -609,7 +613,10 @@ function setupGamepad(){
   if(pressed(1))down.add('ArrowUp')
   if(pressed(0))down.add(' ')
   if(pressed(2))down.add('c')
-  if(pressed(3))down.add('ccw')
+  if(pressed(3))down.add('pause')
+  if(pressed(4))down.add('y')
+  if(pressed(5))down.add('x')
+  if(pressed(7))down.add('ccw')
   if(pressed(9))down.add('p')
 
   const last=previous
@@ -624,14 +631,14 @@ function setupGamepad(){
    if(tapped(' ')||tapped('p'))startMode(choice)
    return
   }
-  if(tapped('p')||(state==='paused'&&tapped(' '))){
+  if(tapped('pause')||tapped('p')||(state==='paused'&&tapped(' '))){
    repeats.clear()
    action('p')
    return
   }
   if(state!=='play')return
   // Pro Tastendruck nur eine Aktion, damit Drop nicht den Folgestein trifft.
-  for(const key of [' ','c','ArrowUp','ccw']){
+  for(const key of [' ','c','ArrowUp','ccw','y','x']){
    if(tapped(key)){action(key);return}
   }
   for(const key of ['ArrowLeft','ArrowRight','ArrowDown']){

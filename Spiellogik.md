@@ -27,6 +27,7 @@ Fülle auf einem **10 Spalten breiten und 22 Reihen hohen** Spielfeld möglichst
 | Aktion | Tastatur | Touchsteuerung |
 | --- | --- | --- |
 | Seitlich bewegen | ← / → | Seitlich wischen oder Pfeiltaste halten |
+| Bis zum Rand oder nächsten Hindernis bewegen | Y links, X rechts | – |
 | 90° im Uhrzeigersinn drehen | ↑ | Spielfeld antippen oder ↻ |
 | Schneller fallen | ↓ | Nach unten wischen oder ↓ halten |
 | Sofort ablegen | Leertaste | „Drop“ |
@@ -39,16 +40,18 @@ Die Touchsteuerung übersetzt Wischbewegungen anhand der angezeigten Blockgröß
 
 ### Gamepad
 
-Drücke bei geöffneter Spielseite eine Taste am verbundenen Controller. Das grüne Symbol neben dem Logo zeigt an, dass der Browser ein Gamepad mit Standardbelegung erkannt hat. Wähle den Modus mit dem Steuerkreuz oder dem linken Stick und bestätige mit A oder Start.
+Drücke bei geöffneter Spielseite eine Taste am verbundenen Controller. Das grüne Symbol neben dem Logo zeigt an, dass der Browser ein Gamepad mit Standardbelegung erkannt hat. Wähle den Modus mit dem Steuerkreuz oder dem linken Stick und bestätige mit Kreuz oder Options (Xbox: A oder Start).
 
-| Taste (Xbox-Belegung) | Aktion |
-| --- | --- |
-| Steuerkreuz oder linker Stick | Links und rechts bewegen, unten beschleunigen, oben nur zur Modusauswahl |
-| A (unten) | Drop |
-| B (rechts) | Im Uhrzeigersinn drehen |
-| X (links) | Reserve |
-| Y (oben) | Gegen den Uhrzeigersinn drehen |
-| Start | Pause oder Weiter |
+| PS4 | Xbox | Aktion |
+| --- | --- | --- |
+| Steuerkreuz oder linker Stick | Steuerkreuz oder linker Stick | Links und rechts bewegen, unten beschleunigen, oben nur zur Modusauswahl |
+| ✕ Kreuz | A | Drop |
+| ○ Kreis | B | Im Uhrzeigersinn drehen |
+| □ Quadrat | X | Reserve |
+| △ Dreieck oder Options | Y oder Start | Pause oder Fortsetzen |
+| L1 | LB | Ganz nach links bis zum ersten Hindernis oder Rand |
+| R1 | RB | Ganz nach rechts bis zum ersten Hindernis oder Rand |
+| R2 | RT | Gegen den Uhrzeigersinn drehen |
 
 Die Stick-Totzone beträgt 50 % pro Achse. Seitliche Bewegung und Abwärtsbewegung wiederholen sich nach 235 ms alle 75 ms. Die übrigen Aktionen werden einmal pro Druck ausgelöst. Beim Trennen des aktiven Controllers pausiert das Spiel. Im Editor sind Gamepad-Eingaben deaktiviert. Tastatur und Touch bleiben verfügbar.
 
